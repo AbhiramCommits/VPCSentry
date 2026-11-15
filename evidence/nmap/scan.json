@@ -1,0 +1,125 @@
+{
+  "source_xml": "/Users/abhiramkasireddi/VPCSentry/evidence/nmap/scan_20261115T081306Z.xml",
+  "parsed_at": "2026-11-15T08:13:25+00:00",
+  "hosts": [
+    {
+      "addresses": [
+        {
+          "addr": "192.168.16.2",
+          "type": "ipv4"
+        },
+        {
+          "addr": "26:F9:B7:82:92:9F",
+          "type": "mac"
+        }
+      ],
+      "hostnames": [
+        "vpcsentry-target.target_default"
+      ],
+      "status": "up",
+      "open_port_count": 4,
+      "open_ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "ssh",
+          "product": "OpenSSH",
+          "version": "8.6",
+          "extrainfo": "protocol 2.0",
+          "tunnel": null,
+          "scripts": [
+            {
+              "id": "ssh-hostkey",
+              "output": "3072 f5:bb:d9:1e:92:67:2b:f7:48:3e:9b:6c:62:91:90:41 (RSA)\n  256 04:fa:9b:b7:58:a6:48:06:9d:32:d9:9f:74:ca:f5:b5 (ECDSA)\n  256 6a:c0:47:83:8c:5d:0d:ae:c0:07:3e:30:e4:2a:d2:f4 (ED25519)"
+            }
+          ]
+        },
+        {
+          "port": 8080,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "Python http.server",
+          "version": "3.5 - 3.10",
+          "extrainfo": null,
+          "tunnel": null,
+          "scripts": [
+            {
+              "id": "http-server-header",
+              "output": "VPCSentryAdmin/1.0"
+            },
+            {
+              "id": "http-title",
+              "output": "VPCSentry Intranet"
+            }
+          ]
+        },
+        {
+          "port": 8443,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "nginx",
+          "version": "1.24.0",
+          "extrainfo": null,
+          "tunnel": "ssl",
+          "scripts": [
+            {
+              "id": "http-title",
+              "output": "Site doesn't have a title (text/plain)."
+            },
+            {
+              "id": "ssl-cert",
+              "output": "Subject: commonName=vpcsentry-lab.local/organizationName=VPCSentry/stateOrProvinceName=Lab/countryName=US\nNot valid before: 2026-11-15T08:10:57\nNot valid after:  2036-11-12T08:10:57"
+            },
+            {
+              "id": "tls-alpn",
+              "output": "http/1.1\n  http/1.0\n  http/0.9"
+            },
+            {
+              "id": "ssl-date",
+              "output": "TLS randomness does not represent time"
+            },
+            {
+              "id": "http-server-header",
+              "output": "nginx/1.24.0"
+            }
+          ]
+        },
+        {
+          "port": 9443,
+          "protocol": "tcp",
+          "state": "open",
+          "service": "http",
+          "product": "nginx",
+          "version": "1.24.0",
+          "extrainfo": null,
+          "tunnel": "ssl",
+          "scripts": [
+            {
+              "id": "http-title",
+              "output": "Site doesn't have a title (text/plain)."
+            },
+            {
+              "id": "ssl-date",
+              "output": "TLS randomness does not represent time"
+            },
+            {
+              "id": "ssl-cert",
+              "output": "Subject: commonName=vpcsentry-lab.local/organizationName=VPCSentry/stateOrProvinceName=Lab/countryName=US\nNot valid before: 2026-11-15T08:10:57\nNot valid after:  2036-11-12T08:10:57"
+            },
+            {
+              "id": "tls-alpn",
+              "output": "http/1.1\n  http/1.0\n  http/0.9"
+            },
+            {
+              "id": "http-server-header",
+              "output": "nginx/1.24.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

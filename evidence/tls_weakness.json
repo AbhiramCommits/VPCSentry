@@ -1,0 +1,220 @@
+{
+  "target": "127.0.0.1",
+  "port": 8443,
+  "checked_at": "2026-11-15T08:13:49+00:00",
+  "client": [
+    "docker",
+    "exec",
+    "vpcsentry-target",
+    "/opt/openssl/bin/openssl"
+  ],
+  "self_signed": true,
+  "legacy_protocols_negotiated": [
+    "TLSv1.0",
+    "TLSv1.1",
+    "TLSv1.2"
+  ],
+  "weak_ciphers_negotiated": [
+    "AES128-SHA",
+    "AES256-SHA",
+    "DES-CBC3-SHA",
+    "RC4-SHA"
+  ],
+  "tls10_enabled": true,
+  "tls11_enabled": true,
+  "rc4_negotiated": true,
+  "triple_des_negotiated": true,
+  "cbc_sha1_negotiated": true,
+  "forward_secrecy": false,
+  "handshakes": [
+    {
+      "requested_cipher": "RC4-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.0",
+      "negotiated_cipher": "RC4-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1\nCiphersuite: RC4-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.0"
+    },
+    {
+      "requested_cipher": "DES-CBC3-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.0",
+      "negotiated_cipher": "DES-CBC3-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1\nCiphersuite: DES-CBC3-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.0"
+    },
+    {
+      "requested_cipher": "AES128-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.0",
+      "negotiated_cipher": "AES128-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1\nCiphersuite: AES128-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.0"
+    },
+    {
+      "requested_cipher": "AES256-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.0",
+      "negotiated_cipher": "AES256-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1\nCiphersuite: AES256-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.0"
+    },
+    {
+      "requested_cipher": "RC4-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.1",
+      "negotiated_cipher": "RC4-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.1\nCiphersuite: RC4-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.1"
+    },
+    {
+      "requested_cipher": "DES-CBC3-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.1",
+      "negotiated_cipher": "DES-CBC3-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.1\nCiphersuite: DES-CBC3-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.1"
+    },
+    {
+      "requested_cipher": "AES128-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.1",
+      "negotiated_cipher": "AES128-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.1\nCiphersuite: AES128-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.1"
+    },
+    {
+      "requested_cipher": "AES256-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.1",
+      "negotiated_cipher": "AES256-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.1\nCiphersuite: AES256-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.1"
+    },
+    {
+      "requested_cipher": "RC4-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.2",
+      "negotiated_cipher": "RC4-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.2\nCiphersuite: RC4-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.2"
+    },
+    {
+      "requested_cipher": "DES-CBC3-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.2",
+      "negotiated_cipher": "DES-CBC3-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.2\nCiphersuite: DES-CBC3-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.2"
+    },
+    {
+      "requested_cipher": "AES128-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.2",
+      "negotiated_cipher": "AES128-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.2\nCiphersuite: AES128-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.2"
+    },
+    {
+      "requested_cipher": "AES256-SHA",
+      "exit_code": 0,
+      "negotiated_protocol": "TLSv1.2",
+      "negotiated_cipher": "AES256-SHA",
+      "verification": null,
+      "raw": "Can't use SSL_get_servername\ndepth=0 C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nverify error:num=18:self signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.2\nCiphersuite: AES256-SHA\nPeer certificate: C = US, ST = Lab, L = Local, O = VPCSentry, OU = WeakTarget, CN = vpcsentry-lab.local\nVerification error: self signed certificate\nDONE",
+      "requested_protocol": "TLSv1.2"
+    }
+  ],
+  "nmap_ssl_enum_ciphers": {
+    "TLSv1.0": {
+      "ciphers": [
+        {
+          "name": "TLS_RSA_WITH_RC4_128_SHA",
+          "strength": "C"
+        },
+        {
+          "name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+          "strength": "C"
+        },
+        {
+          "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+          "strength": "A"
+        },
+        {
+          "name": "TLS_RSA_WITH_AES_256_CBC_SHA",
+          "strength": "A"
+        }
+      ],
+      "warnings": [
+        "Forward Secrecy not supported by any cipher"
+      ],
+      "cipher_preference": "server"
+    },
+    "TLSv1.1": {
+      "ciphers": [
+        {
+          "name": "TLS_RSA_WITH_RC4_128_SHA",
+          "strength": "C"
+        },
+        {
+          "name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+          "strength": "C"
+        },
+        {
+          "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+          "strength": "A"
+        },
+        {
+          "name": "TLS_RSA_WITH_AES_256_CBC_SHA",
+          "strength": "A"
+        }
+      ],
+      "warnings": [
+        "Forward Secrecy not supported by any cipher"
+      ],
+      "cipher_preference": "server"
+    },
+    "TLSv1.2": {
+      "ciphers": [
+        {
+          "name": "TLS_RSA_WITH_RC4_128_SHA",
+          "strength": "C"
+        },
+        {
+          "name": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+          "strength": "C"
+        },
+        {
+          "name": "TLS_RSA_WITH_AES_128_CBC_SHA",
+          "strength": "A"
+        },
+        {
+          "name": "TLS_RSA_WITH_AES_256_CBC_SHA",
+          "strength": "A"
+        }
+      ],
+      "warnings": [
+        "Forward Secrecy not supported by any cipher"
+      ],
+      "cipher_preference": "server"
+    }
+  },
+  "nmap_raw": "Starting Nmap 7.993 ( https://nmap.org ) at 2026-11-15 00:13 -0800\nNmap scan report for localhost (127.0.0.1)\nHost is up (0.00014s latency).\n\nPORT     STATE SERVICE\n8443/tcp open  https-alt\n| ssl-enum-ciphers: \n|   TLSv1.0: \n|     ciphers: \n|       TLS_RSA_WITH_RC4_128_SHA (rsa 2048) - C\n|       TLS_RSA_WITH_3DES_EDE_CBC_SHA (rsa 2048) - C\n|       TLS_RSA_WITH_AES_128_CBC_SHA (rsa 2048) - A\n|       TLS_RSA_WITH_AES_256_CBC_SHA (rsa 2048) - A\n|     compressors: \n|       NULL\n|     cipher preference: server\n|     warnings: \n|       64-bit block cipher 3DES vulnerable to SWEET32 attack\n|       Broken cipher RC4 is deprecated by RFC 7465\n|       Forward Secrecy not supported by any cipher\n|   TLSv1.1: \n|     ciphers: \n|       TLS_RSA_WITH_RC4_128_SHA (rsa 2048) - C\n|       TLS_RSA_WITH_3DES_EDE_CBC_SHA (rsa 2048) - C\n|       TLS_RSA_WITH_AES_128_CBC_SHA (rsa 2048) - A\n|       TLS_RSA_WITH_AES_256_CBC_SHA (rsa 2048) - A\n|     compressors: \n|       NULL\n|     cipher preference: server\n|     warnings: \n|       64-bit block cipher 3DES vulnerable to SWEET32 attack\n|       Broken cipher RC4 is deprecated by RFC 7465\n|       Forward Secrecy not supported by any cipher\n|   TLSv1.2: \n|     ciphers: \n|       TLS_RSA_WITH_RC4_128_SHA (rsa 2048) - C\n|       TLS_RSA_WITH_3DES_EDE_CBC_SHA (rsa 2048) - C\n|       TLS_RSA_WITH_AES_128_CBC_SHA (rsa 2048) - A\n|       TLS_RSA_WITH_AES_256_CBC_SHA (rsa 2048) - A\n|     compressors: \n|       NULL\n|     cipher preference: server\n|     warnings: \n|       64-bit block cipher 3DES vulnerable to SWEET32 attack\n|       Broken cipher RC4 is deprecated by RFC 7465\n|       Forward Secrecy not supported by any cipher\n|_  least strength: C\n\nNmap done: 1 IP address (1 host up) scanned in 0.11 seconds\n",
+  "remediation": [
+    "Restrict ssl_protocols to TLSv1.2 TLSv1.3.",
+    "Use an AEAD cipher list (ECDHE+AESGCM:ECDHE+CHACHA20) with no RC4, 3DES or CBC-SHA1 suites.",
+    "Terminate TLS on ACM/ALB with a managed certificate instead of nginx on the instance.",
+    "Enable HSTS and redirect all HTTP to HTTPS."
+  ]
+}

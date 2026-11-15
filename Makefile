@@ -42,7 +42,7 @@ lab-down:
 	$(COMPOSE) down -v --remove-orphans
 
 scan:
-	$(PYTHON) tools/scan.py --target $(TARGET_HOST)
+	$(PYTHON) tools/scan.py --container vpcsentry-target
 	$(PYTHON) tools/cipher_check.py --target $(TARGET_HOST)
 	$(PYTHON) tools/exploit_admin.py --url $(TARGET_ADMIN)
 
