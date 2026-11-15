@@ -108,6 +108,33 @@ def parse_alerts(eve: Path) -> list[dict]:
     return alerts
 
 
+def build_rule_metrics(rules: list[dict], attack_alerts: list[dict], benign_alerts: list[dict]) -> list[dict]:
+    """Compute per-rule TP/FP metrics from parsed alert lists."""
+    attack_counts = Counter(a["sid"] for a in attack_alerts)
+    benign_counts = Counter(a["sid"] for a in benign_alerts)
+    samples: dict[int, list[dict]] = defaultdict(list)
+    for alert in attack_alerts:
+        if len(samples[alert["sid"]]) < 3:
+            samples[alert["sid"]].append(alert)
+
+    metrics = []
+    for rule in rules:
+        sid = rule["sid"]
+        tp = attack_counts.get(sid, 0)
+        fp = benign_counts.get(sid, 0)
+        metrics.append(
+            {
+                **rule,
+                "true_positives": tp,
+                "false_positives": fp,
+                "precision": round(tp / (tp + fp), 4) if (tp + fp) else None,
+                "verdict": "TP" if tp > 0 and fp == 0 else ("TP with FP" if tp > 0 else "no detection"),
+                "samples": samples.get(sid, []),
+            }
+        )
+    return metrics
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--attack", default=str(EVIDENCE / "pcaps" / "attack.pcap"))
@@ -149,28 +176,7 @@ def main() -> int:
             continue
     (DETECTION / "eve.json").write_text("\n".join(alert_lines) + "\n", encoding="utf-8")
 
-    attack_counts = Counter(a["sid"] for a in attack_alerts)
-    benign_counts = Counter(a["sid"] for a in benign_alerts)
-    samples: dict[int, list[dict]] = defaultdict(list)
-    for alert in attack_alerts:
-        if len(samples[alert["sid"]]) < 3:
-            samples[alert["sid"]].append(alert)
-
-    rule_metrics = []
-    for rule in rules:
-        sid = rule["sid"]
-        tp = attack_counts.get(sid, 0)
-        fp = benign_counts.get(sid, 0)
-        rule_metrics.append(
-            {
-                **rule,
-                "true_positives": tp,
-                "false_positives": fp,
-                "precision": round(tp / (tp + fp), 4) if (tp + fp) else None,
-                "verdict": "TP" if tp > 0 and fp == 0 else ("TP with FP" if tp > 0 else "no detection"),
-                "samples": samples.get(sid, []),
-            }
-        )
+    rule_metrics = build_rule_metrics(rules, attack_alerts, benign_alerts)
 
     metrics = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

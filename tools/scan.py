@@ -47,7 +47,9 @@ def parse_nmap(xml_path: str | Path) -> dict:
             state = port.find("state")
             if state is None or state.get("state") != "open":
                 continue
-            service = port.find("service") or ET.Element("service")
+            service = port.find("service")
+            if service is None:
+                service = ET.Element("service")
             scripts = []
             for script in port.findall("script"):
                 scripts.append(
