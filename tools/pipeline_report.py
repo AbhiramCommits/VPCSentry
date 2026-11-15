@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Wait for the LocalStack pipeline to drain, then report deduplicated findings.
+
+Prints and records:
+  * alerts published to SQS
+  * number of findings in DynamoDB (duplicates collapsed by finding_id)
+  * number of evidence objects in S3
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from datetime import datetime, timezone
+
+import boto3
+from botocore.exceptions import ClientError
+from rich.console import Console
+from rich.table import Table
+
+from tools.common import DETECTION, EVIDENCE, REPORTS, write_json
+
+console = Console()
+ENDPOINT = "http://localhost:4566"
+REGION = "us-east-1"
+BUCKET = "vpcsentry-evidence-localstack"
+TABLE = "vpcsentry-findings"
+QUEUE = "vpcsentry-alerts"
+
+
+def client(name: str, endpoint: str):
+    return boto3.client(
+        name,
+        endpoint_url=endpoint,
+        region_name=REGION,
+        aws_access_key_id="test",
+        aws_secret_access_key="test",
+    )
+
+
+def queue_depth(sqs, queue_url: str) -> tuple[int, int]:
+    attrs = sqs.get_queue_attributes(
+        QueueUrl=queue_url, AttributeNames=["ApproximateNumberOfMessages", "ApproximateNumberOfMessagesNotVisible"]
+    )["Attributes"]
+    return (
+        int(attrs.get("ApproximateNumberOfMessages", 0)),
+        int(attrs.get("ApproximateNumberOfMessagesNotVisible", 0)),
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--endpoint", default=ENDPOINT)
+    parser.add_argument("--timeout", type=int, default=300)
+    args = parser.parse_args()
+
+    os.environ.setdefault("AWS_ACCESS_KEY_ID", "test")
+    os.environ.setdefault("AWS_SECRET_ACCESS_KEY", "test")
+    os.environ.setdefault("AWS_DEFAULT_REGION", REGION)
+
+    sqs = client("sqs", args.endpoint)
+    dynamodb = client("dynamodb", args.endpoint)
+    s3 = client("s3", args.endpoint)
+
+    queue_url = sqs.get_queue_url(QueueName=QUEUE)["QueueUrl"]
+    console.print("waiting for the Lambda to drain the alert queue...")
+    deadline = time.time() + args.timeout
+    last = None
+    while time.time() < deadline:
+        visible, inflight = queue_depth(sqs, queue_url)
+        last = (visible, inflight)
+        if visible == 0 and inflight == 0:
+            break
+        time.sleep(3)
+    else:
+        console.print(f"[yellow]queue still has messages after {args.timeout}s: {last}[/yellow]")
+
+    findings = []
+    start_key = None
+    while True:
+        kwargs = {"TableName": TABLE}
+        if start_key:
+            kwargs["ExclusiveStartKey"] = start_key
+        page = dynamodb.scan(**kwargs)
+        findings.extend(page.get("Items", []))
+        start_key = page.get("LastEvaluatedKey")
+        if not start_key:
+            break
+
+    objects = []
+    paginator = s3.get_paginator("list_objects_v2")
+    for page in paginator.paginate(Bucket=BUCKET, Prefix="evidence/alerts/"):
+        objects.extend(page.get("Contents", []))
+
+    ingest = {}
+    ingest_path = EVIDENCE / "ingest_summary.json"
+    if ingest_path.exists():
+        ingest = json.loads(ingest_path.read_text(encoding="utf-8"))
+
+    findings_sorted = sorted(
+        findings,
+        key=lambda item: int(item.get("occurrences", {}).get("N", "0")),
+        reverse=True,
+    )
+    table = Table(title="Deduplicated findings in DynamoDB")
+    table.add_column("finding_id", style="dim")
+    table.add_column("signature")
+    table.add_column("severity")
+    table.add_column("occurrences", justify="right")
+    for item in findings_sorted:
+        table.add_row(
+            item["finding_id"]["S"][:12] + "...",
+            item.get("signature", {}).get("S", "?"),
+            item.get("severity", {}).get("S", "?"),
+            item.get("occurrences", {}).get("N", "0"),
+        )
+    console.print(table)
+
+    metrics = {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "alerts_published": ingest.get("alerts_published"),
+        "duplicates_expected": ingest.get("duplicates_expected"),
+        "deduplicated_findings": len(findings),
+        "s3_evidence_objects": len(objects),
+        "total_occurrences": sum(int(f.get("occurrences", {}).get("N", "0")) for f in findings),
+        "queue_depth_after": {"visible": last[0] if last else None, "inflight": last[1] if last else None},
+        "findings": [
+            {
+                "finding_id": f["finding_id"]["S"],
+                "signature": f.get("signature", {}).get("S"),
+                "severity": f.get("severity", {}).get("S"),
+                "occurrences": int(f.get("occurrences", {}).get("N", "0")),
+                "src_ip": f.get("src_ip", {}).get("S"),
+                "dest_ip": f.get("dest_ip", {}).get("S"),
+                "evidence_s3_key": f.get("evidence_s3_key", {}).get("S"),
+            }
+            for f in findings
+        ],
+    }
+    write_json(DETECTION / "pipeline_metrics.json", metrics)
+
+    lines = [
+        "# Serverless pipeline results",
+        "",
+        f"Generated by `tools/pipeline_report.py` at {metrics['generated_at']}.",
+        "",
+        f"- Alerts published from `detection/eve.json`: **{metrics['alerts_published']}**",
+        f"- Duplicate alerts expected to collapse: **{metrics['duplicates_expected']}**",
+        f"- Deduplicated findings in DynamoDB: **{metrics['deduplicated_findings']}**",
+        f"- Evidence objects in S3 (`evidence/alerts/`): **{metrics['s3_evidence_objects']}**",
+        f"- Sum of per-finding occurrence counters: **{metrics['total_occurrences']}**",
+        "",
+        "| Finding id | Signature | Severity | Occurrences | Evidence key |",
+        "|---|---|---|---:|---|",
+    ]
+    for item in metrics["findings"]:
+        lines.append(
+            f"| `{item['finding_id'][:16]}...` | {item['signature']} | {item['severity']} | "
+            f"{item['occurrences']} | `{item['evidence_s3_key']}` |"
+        )
+    lines += [
+        "",
+        "Duplicate alerts share the same signature, source, destination and time "
+        "bucket, so they hash to one `finding_id`; DynamoDB keeps one item and "
+        "increments its `occurrences` counter. The raw alert for each unique "
+        "finding is stored as an encrypted S3 object.",
+        "",
+    ]
+    (REPORTS / "pipeline_results.md").write_text("\n".join(lines), encoding="utf-8")
+
+    console.print(
+        f"[green]alerts published: {metrics['alerts_published']}; "
+        f"deduplicated findings: {metrics['deduplicated_findings']}; "
+        f"S3 evidence objects: {metrics['s3_evidence_objects']}[/green]"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

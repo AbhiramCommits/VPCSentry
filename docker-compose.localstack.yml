@@ -1,0 +1,29 @@
+# LocalStack provides the AWS side of the pipeline: S3, SQS, Lambda, DynamoDB
+# and IAM. Lambda functions execute in sibling Docker containers, so the
+# Docker socket is mounted as LocalStack expects.
+services:
+  localstack:
+    image: localstack/localstack:3
+    container_name: vpcsentry-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs,lambda,dynamodb,iam,sts,logs,kms
+      - DEBUG=0
+      - PERSISTENCE=0
+      - LAMBDA_EXECUTOR=docker-reuse
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - localstack_data:/var/lib/localstack
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:4566/_localstack/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  localstack_data:

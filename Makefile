@@ -8,7 +8,7 @@ LOCALSTACK_COMPOSE := docker compose -f docker-compose.localstack.yml
 TARGET_HOST ?= 127.0.0.1
 TARGET_ADMIN ?= http://$(TARGET_HOST):8080
 
-.PHONY: help venv lab-up lab-down scan capture detect pipeline localstack-up localstack-down test all clean
+.PHONY: help venv package lab-up lab-down scan capture detect pipeline localstack-up localstack-down test all clean
 
 help:
 	@echo "VPCSentry targets:"
@@ -25,6 +25,9 @@ venv:
 	python3 -m venv .venv
 	.venv/bin/pip install --quiet --upgrade pip
 	.venv/bin/pip install --quiet -e . pytest
+
+package:
+	$(PYTHON) -c "import zipfile; z=zipfile.ZipFile('pipeline/normalizer.zip','w',zipfile.ZIP_DEFLATED); z.write('pipeline/normalizer.py','normalizer.py'); z.close()"
 
 lab-up:
 	$(COMPOSE) up -d --build
@@ -67,7 +70,7 @@ localstack-up:
 localstack-down:
 	$(LOCALSTACK_COMPOSE) down -v --remove-orphans
 
-pipeline: localstack-up
+pipeline: localstack-up package
 	$(PYTHON) tools/deploy_local.py
 	$(PYTHON) tools/ingest.py
 	$(PYTHON) tools/pipeline_report.py

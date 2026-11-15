@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-11-15T08:21:51+00:00",
+  "alerts_published": 74,
+  "duplicates_expected": 68,
+  "deduplicated_findings": 6,
+  "s3_evidence_objects": 6,
+  "total_occurrences": 74,
+  "queue_depth_after": {
+    "visible": 0,
+    "inflight": 0
+  },
+  "findings": [
+    {
+      "finding_id": "e4f10765bceda8cb00f0b9e6748e886ee209ec3d349aead2e0c78c8187ffc7e7",
+      "signature": "VPCSentry legacy TLS 1.0 negotiation",
+      "severity": "3",
+      "occurrences": 17,
+      "src_ip": "192.168.16.2",
+      "dest_ip": "192.168.65.1",
+      "evidence_s3_key": "evidence/alerts/e4f10765bceda8cb00f0b9e6748e886ee209ec3d349aead2e0c78c8187ffc7e7.json"
+    },
+    {
+      "finding_id": "509d9af8397be6654a29c836a6cd3c6f2c0f8bdc4f0dd6372f132cb6dc6c676f",
+      "signature": "VPCSentry legacy TLS 1.0 negotiation",
+      "severity": "3",
+      "occurrences": 17,
+      "src_ip": "192.168.65.1",
+      "dest_ip": "192.168.16.2",
+      "evidence_s3_key": "evidence/alerts/509d9af8397be6654a29c836a6cd3c6f2c0f8bdc4f0dd6372f132cb6dc6c676f.json"
+    },
+    {
+      "finding_id": "66175aa29a758cbf0e26d553623032506f03eb35f95925803153e5cdd281616f",
+      "signature": "VPCSentry legacy TLS 1.1 negotiation",
+      "severity": "3",
+      "occurrences": 17,
+      "src_ip": "192.168.16.2",
+      "dest_ip": "192.168.65.1",
+      "evidence_s3_key": "evidence/alerts/66175aa29a758cbf0e26d553623032506f03eb35f95925803153e5cdd281616f.json"
+    },
+    {
+      "finding_id": "a869b21b7426ded3d814aa5c259390e857cf0b84a10a2eddf49434013c80be70",
+      "signature": "VPCSentry Nmap-style TCP port scan (SYN sweep)",
+      "severity": "2",
+      "occurrences": 2,
+      "src_ip": "192.168.16.3",
+      "dest_ip": "192.168.16.2",
+      "evidence_s3_key": "evidence/alerts/a869b21b7426ded3d814aa5c259390e857cf0b84a10a2eddf49434013c80be70.json"
+    },
+    {
+      "finding_id": "821bbd4fdfc8d38ac764fcb10776067f148be52910f8781084dc1b38d7e2bbd8",
+      "signature": "VPCSentry unauthenticated access to /admin",
+      "severity": "1",
+      "occurrences": 4,
+      "src_ip": "192.168.65.1",
+      "dest_ip": "192.168.16.2",
+      "evidence_s3_key": "evidence/alerts/821bbd4fdfc8d38ac764fcb10776067f148be52910f8781084dc1b38d7e2bbd8.json"
+    },
+    {
+      "finding_id": "c0bad4e5b076856cf0339337fabe8459d79b65f2d17a46ae9fd112ef7899abdb",
+      "signature": "VPCSentry legacy TLS 1.1 negotiation",
+      "severity": "3",
+      "occurrences": 17,
+      "src_ip": "192.168.65.1",
+      "dest_ip": "192.168.16.2",
+      "evidence_s3_key": "evidence/alerts/c0bad4e5b076856cf0339337fabe8459d79b65f2d17a46ae9fd112ef7899abdb.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "deployed_at": "2026-11-15T08:21:31+00:00",
+  "endpoint": "http://localhost:4566",
+  "bucket": "vpcsentry-evidence-localstack",
+  "table": "vpcsentry-findings",
+  "queue": "vpcsentry-alerts",
+  "queue_url": "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/vpcsentry-alerts",
+  "role": "vpcsentry-normalizer-role",
+  "role_arn": "arn:aws:iam::000000000000:role/vpcsentry-normalizer-role",
+  "function": "vpcsentry-normalizer",
+  "function_arn": "arn:aws:lambda:us-east-1:000000000000:function:vpcsentry-normalizer"
+}

@@ -1,0 +1,7 @@
+{
+  "ingested_at": "2026-11-15T08:21:33+00:00",
+  "alerts_published": 74,
+  "unique_finding_ids": 6,
+  "duplicates_expected": 68,
+  "queue_url": "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/vpcsentry-alerts"
+}
