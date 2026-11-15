@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-11-15T08:18:23+00:00",
+  "attack_pcap": "evidence/pcaps/attack.pcap",
+  "benign_pcap": "evidence/pcaps/benign.pcap",
+  "definition": {
+    "true_positive": "alert fired on attack.pcap (weak TLS + Nmap scan + unauthenticated /admin)",
+    "false_positive": "same rule fired on benign.pcap (ordinary browsing + strong TLS only)"
+  },
+  "total_attack_alerts": 74,
+  "total_benign_alerts": 0,
+  "rules": [
+    {
+      "sid": 1000001,
+      "msg": "VPCSentry Nmap-style TCP port scan (SYN sweep)",
+      "proto": "tcp",
+      "true_positives": 2,
+      "false_positives": 0,
+      "precision": 1.0,
+      "verdict": "TP",
+      "samples": [
+        {
+          "timestamp": "2026-11-15T00:17:16.496807-0800",
+          "src_ip": "192.168.16.3",
+          "src_port": 43575,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 63077,
+          "proto": "TCP",
+          "sid": 1000001,
+          "signature": "VPCSentry Nmap-style TCP port scan (SYN sweep)",
+          "severity": 2,
+          "category": "Attempted Information Leak"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:30.243885-0800",
+          "src_ip": "192.168.16.3",
+          "src_port": 60464,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8080,
+          "proto": "TCP",
+          "sid": 1000001,
+          "signature": "VPCSentry Nmap-style TCP port scan (SYN sweep)",
+          "severity": 2,
+          "category": "Attempted Information Leak"
+        }
+      ]
+    },
+    {
+      "sid": 1000002,
+      "msg": "VPCSentry legacy TLS 1.0 negotiation",
+      "proto": "tls",
+      "true_positives": 34,
+      "false_positives": 0,
+      "precision": 1.0,
+      "verdict": "TP",
+      "samples": [
+        {
+          "timestamp": "2026-11-15T00:17:15.380696-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 23588,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8443,
+          "proto": "TCP",
+          "sid": 1000002,
+          "signature": "VPCSentry legacy TLS 1.0 negotiation",
+          "severity": 3,
+          "category": "Generic Protocol Command Decode"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:15.380725-0800",
+          "src_ip": "192.168.16.2",
+          "src_port": 8443,
+          "dest_ip": "192.168.65.1",
+          "dest_port": 23588,
+          "proto": "TCP",
+          "sid": 1000002,
+          "signature": "VPCSentry legacy TLS 1.0 negotiation",
+          "severity": 3,
+          "category": "Generic Protocol Command Decode"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:15.386612-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 36437,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8443,
+          "proto": "TCP",
+          "sid": 1000002,
+          "signature": "VPCSentry legacy TLS 1.0 negotiation",
+          "severity": 3,
+          "category": "Generic Protocol Command Decode"
+        }
+      ]
+    },
+    {
+      "sid": 1000003,
+      "msg": "VPCSentry legacy TLS 1.1 negotiation",
+      "proto": "tls",
+      "true_positives": 34,
+      "false_positives": 0,
+      "precision": 1.0,
+      "verdict": "TP",
+      "samples": [
+        {
+          "timestamp": "2026-11-15T00:17:15.382621-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 23796,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8443,
+          "proto": "TCP",
+          "sid": 1000003,
+          "signature": "VPCSentry legacy TLS 1.1 negotiation",
+          "severity": 3,
+          "category": "Generic Protocol Command Decode"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:15.383113-0800",
+          "src_ip": "192.168.16.2",
+          "src_port": 8443,
+          "dest_ip": "192.168.65.1",
+          "dest_port": 23796,
+          "proto": "TCP",
+          "sid": 1000003,
+          "signature": "VPCSentry legacy TLS 1.1 negotiation",
+          "severity": 3,
+          "category": "Generic Protocol Command Decode"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:15.386607-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 28709,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8443,
+          "proto": "TCP",
+          "sid": 1000003,
+          "signature": "VPCSentry legacy TLS 1.1 negotiation",
+          "severity": 3,
+          "category": "Generic Protocol Command Decode"
+        }
+      ]
+    },
+    {
+      "sid": 1000004,
+      "msg": "VPCSentry unauthenticated access to /admin",
+      "proto": "http",
+      "true_positives": 4,
+      "false_positives": 0,
+      "precision": 1.0,
+      "verdict": "TP",
+      "samples": [
+        {
+          "timestamp": "2026-11-15T00:17:32.139338-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 33124,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8080,
+          "proto": "TCP",
+          "sid": 1000004,
+          "signature": "VPCSentry unauthenticated access to /admin",
+          "severity": 1,
+          "category": "Attempted Administrator Privilege Gain"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:32.157394-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 27529,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8080,
+          "proto": "TCP",
+          "sid": 1000004,
+          "signature": "VPCSentry unauthenticated access to /admin",
+          "severity": 1,
+          "category": "Attempted Administrator Privilege Gain"
+        },
+        {
+          "timestamp": "2026-11-15T00:17:32.168034-0800",
+          "src_ip": "192.168.65.1",
+          "src_port": 34088,
+          "dest_ip": "192.168.16.2",
+          "dest_port": 8080,
+          "proto": "TCP",
+          "sid": 1000004,
+          "signature": "VPCSentry unauthenticated access to /admin",
+          "severity": 1,
+          "category": "Attempted Administrator Privilege Gain"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "true_positives": 74,
+    "false_positives": 0
+  }
+}

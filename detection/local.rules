@@ -1,0 +1,19 @@
+# VPCSentry hand-authored Suricata rules.
+#
+# Each rule targets a behaviour observed in the lab and is evaluated against
+# both attack.pcap (true positives) and benign.pcap (false positives) by
+# tools/detect.py. HOME_NET covers the loopback and RFC1918 ranges used by the
+# Docker lab, but the rules use explicit any/any because both endpoints of a
+# local capture are private addresses.
+
+# (a) Nmap-style port scan: a burst of TCP SYNs from one source.
+alert tcp any any -> any any (msg:"VPCSentry Nmap-style TCP port scan (SYN sweep)"; flags:S; threshold: type both, track by_src, count 100, seconds 5; metadata: lab vpcsentry; classtype:attempted-recon; sid:1000001; rev:1;)
+
+# (b) Weak TLS: the server negotiates a protocol version that is deprecated.
+alert tls any any -> any any (msg:"VPCSentry legacy TLS 1.0 negotiation"; tls.version:1.0; metadata: lab vpcsentry; classtype:protocol-command-decode; sid:1000002; rev:1;)
+
+alert tls any any -> any any (msg:"VPCSentry legacy TLS 1.1 negotiation"; tls.version:1.1; metadata: lab vpcsentry; classtype:protocol-command-decode; sid:1000003; rev:1;)
+
+# (c) Unauthenticated access to the admin interface: GET/POST /admin with no
+# Authorization header on the request.
+alert http any any -> any any (msg:"VPCSentry unauthenticated access to /admin"; flow:established,to_server; http.method; content:"GET"; http.uri; content:"/admin"; nocase; http.header_names; content:!"authorization"; nocase; metadata: lab vpcsentry; classtype:attempted-admin; sid:1000004; rev:1;)

@@ -26,5 +26,8 @@ target/certs/
 *.log
 !reports/*.log
 
+# Regenerable Suricata working output (metrics.json and reports are committed)
+evidence/suricata/
+
 # OS
 .DS_Store

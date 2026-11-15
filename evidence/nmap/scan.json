@@ -1,6 +1,6 @@
 {
-  "source_xml": "/Users/abhiramkasireddi/VPCSentry/evidence/nmap/scan_20261115T081306Z.xml",
-  "parsed_at": "2026-11-15T08:13:25+00:00",
+  "source_xml": "/Users/abhiramkasireddi/VPCSentry/evidence/nmap/scan_20261115T081715Z.xml",
+  "parsed_at": "2026-11-15T08:17:31+00:00",
   "hosts": [
     {
       "addresses": [
@@ -9,7 +9,7 @@
           "type": "ipv4"
         },
         {
-          "addr": "26:F9:B7:82:92:9F",
+          "addr": "E6:BA:89:40:16:C7",
           "type": "mac"
         }
       ],
@@ -46,12 +46,12 @@
           "tunnel": null,
           "scripts": [
             {
-              "id": "http-server-header",
-              "output": "VPCSentryAdmin/1.0"
-            },
-            {
               "id": "http-title",
               "output": "VPCSentry Intranet"
+            },
+            {
+              "id": "http-server-header",
+              "output": "VPCSentryAdmin/1.0"
             }
           ]
         },
@@ -74,16 +74,16 @@
               "output": "Subject: commonName=vpcsentry-lab.local/organizationName=VPCSentry/stateOrProvinceName=Lab/countryName=US\nNot valid before: 2026-11-15T08:10:57\nNot valid after:  2036-11-12T08:10:57"
             },
             {
+              "id": "http-server-header",
+              "output": "nginx/1.24.0"
+            },
+            {
               "id": "tls-alpn",
               "output": "http/1.1\n  http/1.0\n  http/0.9"
             },
             {
               "id": "ssl-date",
               "output": "TLS randomness does not represent time"
-            },
-            {
-              "id": "http-server-header",
-              "output": "nginx/1.24.0"
             }
           ]
         },
@@ -98,24 +98,24 @@
           "tunnel": "ssl",
           "scripts": [
             {
-              "id": "http-title",
-              "output": "Site doesn't have a title (text/plain)."
+              "id": "http-server-header",
+              "output": "nginx/1.24.0"
             },
             {
               "id": "ssl-date",
               "output": "TLS randomness does not represent time"
             },
             {
-              "id": "ssl-cert",
-              "output": "Subject: commonName=vpcsentry-lab.local/organizationName=VPCSentry/stateOrProvinceName=Lab/countryName=US\nNot valid before: 2026-11-15T08:10:57\nNot valid after:  2036-11-12T08:10:57"
-            },
-            {
               "id": "tls-alpn",
               "output": "http/1.1\n  http/1.0\n  http/0.9"
             },
             {
-              "id": "http-server-header",
-              "output": "nginx/1.24.0"
+              "id": "ssl-cert",
+              "output": "Subject: commonName=vpcsentry-lab.local/organizationName=VPCSentry/stateOrProvinceName=Lab/countryName=US\nNot valid before: 2026-11-15T08:10:57\nNot valid after:  2036-11-12T08:10:57"
+            },
+            {
+              "id": "http-title",
+              "output": "Site doesn't have a title (text/plain)."
             }
           ]
         }

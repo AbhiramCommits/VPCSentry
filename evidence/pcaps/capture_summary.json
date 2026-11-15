@@ -1,0 +1,13 @@
+{
+  "captured_at": "2026-11-15T08:17:44+00:00",
+  "attack": {
+    "path": "evidence/pcaps/attack.pcap",
+    "bytes": 2940795,
+    "packets": 33876
+  },
+  "benign": {
+    "path": "evidence/pcaps/benign.pcap",
+    "bytes": 104986,
+    "packets": 586
+  }
+}

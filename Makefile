@@ -50,6 +50,7 @@ capture:
 	$(PYTHON) tools/capture.py --target $(TARGET_HOST)
 
 detect:
+	$(PYTHON) tools/dissect.py
 	$(PYTHON) tools/detect.py
 
 localstack-up:
