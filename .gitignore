@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Terraform
+infra/.terraform/
+infra/.terraform.lock.hcl
+infra/terraform.tfstate
+infra/terraform.tfstate.backup
+infra/*.tfplan
+infra/.envrc
+
+# LocalStack / Lambda packaging
+.localstack/
+pipeline/normalizer.zip
+pipeline/build/
+volume/
+
+# Lab runtime certs and noise
+target/certs/
+*.log
+!reports/*.log
+
+# OS
+.DS_Store

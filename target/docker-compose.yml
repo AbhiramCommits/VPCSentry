@@ -1,0 +1,27 @@
+# VPCSentry weak target lab. Everything here is deliberately insecure and is
+# meant to be reached only from this machine.
+services:
+  target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vpcsentry/target:lab
+    container_name: vpcsentry-target
+    hostname: vpcsentry-lab
+    ports:
+      - "8080:8080"   # unauthenticated admin API + normal intranet pages
+      - "8443:8443"   # weak TLS (TLSv1.0/1.1, RC4/3DES)
+      - "9443:9443"   # strong TLS reference endpoint (remediated comparison)
+      - "2222:22"     # SSH with a weak, documented password
+    volumes:
+      # Attack/benign pcaps are captured from inside the container's interfaces
+      # so the lab works without host packet-capture privileges.
+      - ../evidence:/evidence
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:8080/health >/dev/null && curl -kfsS https://127.0.0.1:8443/ >/dev/null
+      interval: 5s
+      timeout: 3s
+      retries: 12

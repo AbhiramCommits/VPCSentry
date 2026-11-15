@@ -1,0 +1,13 @@
+# Intentionally weak lab SSH configuration.
+Port 22
+ListenAddress 0.0.0.0
+PermitRootLogin no
+PasswordAuthentication yes
+PermitEmptyPasswords no
+X11Forwarding no
+AllowTcpForwarding yes
+MaxAuthTries 10
+LoginGraceTime 60
+Subsystem sftp /usr/lib/ssh/sftp-server
+# Console logging so failed logins are visible in `docker logs`.
+LogLevel VERBOSE
