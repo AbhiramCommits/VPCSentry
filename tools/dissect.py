@@ -18,7 +18,7 @@ from pathlib import Path
 
 from rich.console import Console
 
-from tools.common import EVIDENCE, REPORTS, find_tshark, write_json
+from tools.common import EVIDENCE, REPORTS, find_tshark, repo_path, write_json
 
 console = Console()
 
@@ -136,7 +136,7 @@ def dissect(pcap: Path) -> dict:
     )
 
     return {
-        "pcap": str(pcap),
+        "pcap": repo_path(pcap),
         "dissected_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "handshakes": handshakes,
         "admin_requests": admin_requests,
