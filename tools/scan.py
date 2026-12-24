@@ -18,7 +18,7 @@ from pathlib import Path
 from rich.console import Console
 from rich.table import Table
 
-from tools.common import EVIDENCE, write_json
+from tools.common import EVIDENCE, repo_path, write_json
 
 console = Console()
 
@@ -83,7 +83,7 @@ def parse_nmap(xml_path: str | Path) -> dict:
         )
 
     return {
-        "source_xml": str(xml_path),
+        "source_xml": repo_path(xml_path),
         "parsed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "hosts": hosts,
     }

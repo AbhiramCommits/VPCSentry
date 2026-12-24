@@ -1,6 +1,6 @@
 {
-  "pcap": "/Users/abhiramkasireddi/VPCSentry/evidence/pcaps/attack.pcap",
-  "dissected_at": "2026-11-15T08:18:22+00:00",
+  "pcap": "evidence/pcaps/attack.pcap",
+  "dissected_at": "2026-12-24T20:38:12+00:00",
   "handshakes": [
     {
       "frame": "16",

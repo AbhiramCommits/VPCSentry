@@ -42,6 +42,12 @@ def find_tshark() -> str:
     return find_binary("tshark", "TSHARK", _TSHARK_CANDIDATES)
 
 
+def repo_path(path: Path | str) -> str:
+    """Path to put in a report: relative to the repo, or just the name if outside it."""
+    path = Path(path).resolve()
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+
+
 def write_json(path: Path | str, payload: Any) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -8,7 +8,8 @@ on:
 jobs:
   security-lab:
     name: scan, detect, pipeline, tests
-    runs-on: ubuntu-latest
+    # On 26.04 the packaged tshark may not read files under /home.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
 
     steps:
