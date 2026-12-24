@@ -19,7 +19,7 @@ output "weak_target_public_ip" {
 }
 
 output "security_group_id" {
-  description = "Intentionally open security group."
+  description = "Security group of the vulnerable server."
   value       = aws_security_group.weak_target.id
 }
 

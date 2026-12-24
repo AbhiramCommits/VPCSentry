@@ -74,3 +74,24 @@ variable "localstack_endpoint" {
   type        = string
   default     = "http://localhost:4566"
 }
+
+variable "allowed_cidr" {
+  description = "The one IPv4 address that may reach the vulnerable server, as a.b.c.d/32."
+  type        = string
+
+  validation {
+    condition     = can(cidrnetmask(var.allowed_cidr)) && endswith(var.allowed_cidr, "/32") && var.allowed_cidr != "0.0.0.0/32"
+    error_message = "allowed_cidr must be a single IPv4 address ending in /32."
+  }
+}
+
+variable "alert_email" {
+  description = "Gets the budget alerts."
+  type        = string
+}
+
+variable "budget_usd" {
+  description = "Monthly budget for the whole AWS account."
+  type        = string
+  default     = "10"
+}
