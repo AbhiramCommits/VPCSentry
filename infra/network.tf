@@ -34,8 +34,7 @@ resource "aws_internet_gateway" "lab" {
   tags = { Name = "${var.project}-igw" }
 }
 
-# Single public subnet. The workload is reachable from the internet by design
-# so that the exposure mirrors a real, badly-deployed assessment target.
+# Single public subnet. The security group limits who can reach the server.
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.lab.id
   cidr_block              = var.public_subnet_cidr
@@ -62,44 +61,28 @@ resource "aws_route_table_association" "public" {
 }
 
 # ---------------------------------------------------------------------------
-# INTENTIONALLY OVER-PERMISSIVE SECURITY GROUP
-#
-# Every rule below is an intentional misconfiguration used by the assessment.
-# In production these ports would be reachable only through a load balancer,
-# a bastion, or a VPN, and 8080 (the unauthenticated admin API) would not be
-# internet-facing at all.
+# The ports of the vulnerable server. In the assessment this group stands for a
+# common mistake, 0.0.0.0/0. A real deployment is a vulnerable machine on the
+# internet, so only allowed_cidr (your own address) can reach it.
 # ---------------------------------------------------------------------------
 resource "aws_security_group" "weak_target" {
   name        = "${var.project}-weak-target-sg"
-  description = "INTENTIONALLY OPEN lab security group - do not use in production"
+  description = "Vulnerable lab server, reachable from one address only"
   vpc_id      = aws_vpc.lab.id
 
-  # MISCONFIG: SSH (22) exposed to the entire internet invites credential
-  # brute force and lets scanners fingerprint the host.
-  ingress {
-    description = "MISCONFIG: SSH open to the world"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # MISCONFIG: unauthenticated admin API published to the internet.
-  ingress {
-    description = "MISCONFIG: unauthenticated admin API open to the world"
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  # MISCONFIG: weak legacy TLS endpoint exposed to the internet.
-  ingress {
-    description = "MISCONFIG: weak TLS (TLSv1.0/1.1, RC4/3DES) open to the world"
-    from_port   = 8443
-    to_port     = 8443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+  dynamic "ingress" {
+    for_each = {
+      22   = "SSH"
+      8080 = "Admin API without a login"
+      8443 = "Weak TLS (1.0/1.1, RC4, 3DES)"
+    }
+    content {
+      description = ingress.value
+      from_port   = ingress.key
+      to_port     = ingress.key
+      protocol    = "tcp"
+      cidr_blocks = [var.allowed_cidr]
+    }
   }
 
   egress {
@@ -112,6 +95,6 @@ resource "aws_security_group" "weak_target" {
 
   tags = {
     Name        = "${var.project}-weak-target-sg"
-    Intentional = "open-security-group"
+    Intentional = "vulnerable-services"
   }
 }

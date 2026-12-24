@@ -32,8 +32,8 @@ justified by the evidence below.
 | 8443 | HTTPS | nginx 1.24.0, weak TLS |
 | 9443 | HTTPS | nginx 1.24.0, strong reference endpoint |
 
-In `infra/network.tf` the security group allows 22, 8080 and 8443 from
-`0.0.0.0/0`. The Terraform comments flag each rule as a misconfiguration.
+The assessed design allows 22, 8080 and 8443 from `0.0.0.0/0`. The Terraform
+in this repo no longer does: it accepts one address, set in `allowed_cidr`.
 
 **Why the CIA ratings are High.** Exposure does not by itself break a control,
 but in this architecture it exposes three weak services simultaneously: SSH
