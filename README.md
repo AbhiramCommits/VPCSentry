@@ -4,7 +4,7 @@ A small security lab: a deliberately weak server is scanned and attacked, Surica
 The findings pipeline is SQS, a Lambda function, S3 and DynamoDB.
 Terraform describes the same lab for AWS.
 
-Environment: everything below ran on one laptop. The server is a Docker container and LocalStack stands in for AWS. Nothing has run in an AWS account yet. Attack only the container from this repo; see [SECURITY.md](SECURITY.md).
+Environment: one laptop, where the server is a Docker container and LocalStack stands in for AWS, plus one run in AWS us-east-1 in December 2026. Attack only servers you created from this repo; see [SECURITY.md](SECURITY.md).
 
 ```
 Nmap, OpenSSL, admin request -> weak server (Docker) -> traffic capture -> Suricata -> alerts
@@ -12,7 +12,25 @@ Nmap, OpenSSL, admin request -> weak server (Docker) -> traffic capture -> Suric
                                     DynamoDB findings + S3 evidence <- Lambda <- SQS <--+
 ```
 
-## Results
+## Results on AWS
+
+A t3.micro server, attacked from the only address allowed to reach it, with the traffic captured on the server:
+
+| Rule | Alerts during the attack | During normal requests |
+|---|---:|---:|
+| TCP port scan | **0** | 0 |
+| TLS 1.0 | 26 | 0 |
+| TLS 1.1 | 26 | 0 |
+| `/admin` without credentials | 1 | 0 |
+
+- The port scan went unnoticed. The security group dropped it before it reached the server, so a sensor on the server had almost nothing to see.
+- The 53 alerts became 5 findings. Sending them all again raised the counts to 106 and added no finding.
+- An alert became a readable finding in 495 ms (median), 638 ms (p95).
+- Amazon Linux still accepted TLS 1.0 and 1.1, but not RC4 or 3DES, although the server's settings ask for them.
+
+Source: [aws_run.json](reports/aws_run.json). Everything was deleted after the run.
+
+## Results on one laptop
 
 What the assessment found:
 
@@ -41,10 +59,9 @@ Sources: [detection](reports/detection_results.md), [pipeline](reports/pipeline_
 
 | Checked | Not checked |
 |---|---|
-| Detection on the saved captures, in CI | Live traffic |
-| The pipeline and its duplicate handling on LocalStack, in CI | The pipeline in AWS |
-| The Terraform plan, with a mocked AWS | Creating the resources, or the server's setup script on EC2 |
-| | The Kibana dashboard file |
+| Detection on the saved captures, in CI | Traffic from anyone else |
+| The pipeline and its duplicate handling, on AWS and on LocalStack | Many alerts at once |
+| The Terraform, by creating and deleting everything on AWS | The Kibana dashboard file |
 
 ## How to run
 
@@ -58,7 +75,7 @@ make test
 make all        # also builds the server, attacks it and captures the traffic
 ```
 
-For AWS, `scripts/aws_up.sh` needs your own IP address: only that address can reach the vulnerable server. It also sets a $10 budget alert. `scripts/aws_down.sh` deletes everything and lists what is still tagged.
+For AWS, `scripts/aws_up.sh` needs your own IP address: only that address can reach the vulnerable server. It also sets a $10 budget alert. `scripts/aws_check.py` runs the attack and measures the pipeline. `scripts/aws_down.sh` deletes everything and lists what is still tagged.
 
 ## Limitations
 
@@ -69,5 +86,6 @@ For AWS, `scripts/aws_up.sh` needs your own IP address: only that address can re
 ## What I learned
 
 - Zero false positives on 586 packets of traffic from my own lab is weak evidence. Rules need unfamiliar traffic before the number means much.
+- Where the sensor sits decides what it sees. The scan rule fired twice in Docker and never on AWS, because the firewall there stands in front of the server. Seeing blocked scans needs VPC Flow Logs or a sensor in front of the firewall.
 - Alerts are not incidents. One scan and one attack gave 74 alerts, and grouping them by rule, address and time made the result readable.
 - A lab that is vulnerable on purpose still needs a fence. The first Terraform version opened it to the whole internet; now it refuses anything but a single address.

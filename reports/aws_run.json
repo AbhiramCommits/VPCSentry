@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-25",
+  "region": "us-east-1",
+  "instance": "t3.micro",
+  "server": [
+    "nginx version: nginx/1.30.8",
+    "OpenSSL 3.5.8 25 Aug 2026 (Library: OpenSSL 3.5.8 25 Aug 2026)"
+  ],
+  "attack": {
+    "open_ports_of_1002": [
+      "22/tcp",
+      "8080/tcp",
+      "8443/tcp"
+    ],
+    "accepted_ciphers": {
+      "TLSv1.0": [
+        "TLS_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_RSA_WITH_AES_256_CBC_SHA"
+      ],
+      "TLSv1.1": [
+        "TLS_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_RSA_WITH_AES_256_CBC_SHA"
+      ],
+      "TLSv1.2": [
+        "TLS_RSA_WITH_AES_128_CBC_SHA",
+        "TLS_RSA_WITH_AES_256_CBC_SHA"
+      ]
+    },
+    "admin_without_login": true
+  },
+  "rules": {
+    "VPCSentry Nmap-style TCP port scan (SYN sweep)": {
+      "attack": 0,
+      "normal": 0
+    },
+    "VPCSentry legacy TLS 1.0 negotiation": {
+      "attack": 26,
+      "normal": 0
+    },
+    "VPCSentry legacy TLS 1.1 negotiation": {
+      "attack": 26,
+      "normal": 0
+    },
+    "VPCSentry unauthenticated access to /admin": {
+      "attack": 1,
+      "normal": 0
+    }
+  },
+  "pipeline": {
+    "alerts": 53,
+    "findings": 5,
+    "expected_findings": 5,
+    "same_ids": true,
+    "occurrences": 53,
+    "after_sending_again": {
+      "findings": 5,
+      "occurrences": 106
+    },
+    "evidence_files": 5,
+    "encryption": [
+      "aws:kms"
+    ]
+  },
+  "alert_sent_until_finding_readable_ms": {
+    "count": 20,
+    "p50": 495,
+    "p95": 638,
+    "max": 845
+  }
+}
